@@ -55,9 +55,8 @@
       this.loadScript = function () {
         const deferred = $q.defer();
 
-        const { apiKeys } = buildfire.getContext();
-        const { googleMapKey } = apiKeys;
-        const url = `https://maps.googleapis.com/maps/api/js?v=weekly&libraries=places,marker&key=${googleMapKey}`;
+        const { key } = bfGoogleMaps.getGoogleMapsKey();
+        const url = `https://maps.googleapis.com/maps/api/js?v=weekly&libraries=places,marker&key=${key}`;
 
 
         const script = document.createElement('script');

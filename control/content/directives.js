@@ -164,7 +164,9 @@
 
 //                    document.getElementsByTagName('head')[0].appendChild( styleTag );
 
-                  var autocomplete = new google.maps.places.Autocomplete(element[0], options);
+                  var autocomplete = bfGoogleMaps.getGoogleMapsKey().path === bfGoogleMaps.MAPS_PATHS.NEW
+                    ? new bfGoogleMaps.PlacesAutocomplete(element[0], options)
+                    : new google.maps.places.Autocomplete(element[0], options);
                   google.maps.event.addListener(autocomplete, 'place_changed', function () {
                       var location = autocomplete.getPlace().formatted_address;
                       if (autocomplete.getPlace().geometry) {

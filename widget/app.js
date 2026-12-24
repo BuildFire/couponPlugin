@@ -353,9 +353,8 @@
       };
 
       const initGoogleMapsSDK = () => {
-        const { apiKeys } = buildfire.getContext();
-        const { googleMapKey } = apiKeys;
-        const googleMapsURL = `https://maps.googleapis.com/maps/api/js?v=weekly&sensor=true&libraries=places,marker&key=${googleMapKey}`;
+        const { key } = bfGoogleMaps.getGoogleMapsKey();
+        const googleMapsURL = `https://maps.googleapis.com/maps/api/js?v=weekly&sensor=true&libraries=places,marker&key=${key}`;
 
         ScriptLoaderService.loadScript(googleMapsURL)
           .then(() => {

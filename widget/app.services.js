@@ -295,6 +295,8 @@
           originMap = {lat: 121.88, lng: 37.33};
         }
         var destinationsMap = [];
+        /** Positions of the coupons that aren't sent, because one place at (0, 0) makes Google refuse the whole request. */
+        var withoutCoordinates = [];
 
         if (!origin || !Array.isArray(origin)) {
           deferred.reject({
@@ -309,17 +311,35 @@
           });
         }
 
-        items.forEach(function (_dest) {
+        items.forEach(function (_dest, index) {
           if (_dest && _dest.data && _dest.data.location && _dest.data.location.coordinates && _dest.data.location.coordinates.lat && _dest.data.location.coordinates.lng)
             destinationsMap.push({
               lat: _dest.data.location.coordinates.lat,
               lng: _dest.data.location.coordinates.lng
             });
           else
-            destinationsMap.push({lat: 0, lng: 0});
+            withoutCoordinates.push(index);
         });
 
-        var service = new google.maps.DistanceMatrixService;
+        /**
+         * Resolves with one element per coupon. Those that weren't sent get the status of a place no road leads to.
+         * @param {Object} response Google's answer for the coupons that were sent
+         */
+        var resolveForAll = function (response) {
+          withoutCoordinates.forEach(function (index) {
+            response.rows[0].elements.splice(index, 0, {status: 'ZERO_RESULTS'});
+          });
+          deferred.resolve(response);
+        };
+
+        if (!destinationsMap.length) {
+          resolveForAll({rows: [{elements: []}]});
+          return deferred.promise;
+        }
+
+        var service = bfGoogleMaps.getGoogleMapsKey().path === bfGoogleMaps.MAPS_PATHS.NEW
+          ? new bfGoogleMaps.DistanceMatrixService()
+          : new google.maps.DistanceMatrixService;
         service.getDistanceMatrix({
           origins: [originMap],
           destinations: destinationsMap,
@@ -328,10 +348,10 @@
           avoidHighways: false,
           avoidTolls: false
         }, function (response, status) {
-          if (status !== google.maps.DistanceMatrixStatus.OK) {
+          if (status !== 'OK') {
             deferred.reject(status);
           } else {
-            deferred.resolve(response);
+            resolveForAll(response);
           }
         });
         return deferred.promise;
