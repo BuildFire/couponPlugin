@@ -185,9 +185,8 @@
                         , valid = (inRange(-90, latitude, 90) && inRange(-180, longitude, 180));
 
                     if (valid) {
-                        const { apiKeys } = buildfire.getContext();
-                        const { googleMapKey } = apiKeys;
-                        $http.get("https://maps.googleapis.com/maps/api/geocode/json?latlng=" + latitude + "," + longitude + "&key=" + googleMapKey)
+                        const { key } = bfGoogleMaps.getGoogleMapsKey();
+                        $http.get("https://maps.googleapis.com/maps/api/geocode/json?latlng=" + latitude + "," + longitude + "&key=" + key)
                             .then(function (response) {
                                 // this callback will be called asynchronously
                                 // when the response is available
@@ -211,9 +210,8 @@
                     var deferred = $q.defer();
 
                     if (address) {
-                        const { apiKeys } = buildfire.getContext();
-                        const { googleMapKey } = apiKeys;
-                        $http.get("https://maps.googleapis.com/maps/api/geocode/json?address=" + address + "&key=" + googleMapKey)
+                        const { key } = bfGoogleMaps.getGoogleMapsKey();
+                        $http.get("https://maps.googleapis.com/maps/api/geocode/json?address=" + address + "&key=" + key)
                             .then(function (response) {
                                 // this callback will be called asynchronously
                                 // when the response is available

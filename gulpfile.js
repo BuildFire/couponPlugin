@@ -73,7 +73,7 @@ cssTasks.forEach(function(task){
 const jsTasks = [
     { name: "widgetJS", src: "widget/**/*.js", dest: "/widget" },
     // { name: "widgetJS", src: widgetJSFiles, dest: "/widget" },
-    { name: "controlContentJS", src: "control/content/**/*.js", dest: "/control/content" },
+    { name: "controlContentJS", src: ["control/content/**/*.js", "widget/shared/js/googleMaps/*.js"], dest: "/control/content" },
     { name: "controlDesignJS", src: "control/design/**/*.js", dest: "/control/design" },
     { name: "controlSettingsJS", src: "control/settings/**/*.js", dest: "/control/settings" }
 ];

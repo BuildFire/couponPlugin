@@ -24,7 +24,7 @@
 ,"widget":{},
   "features" : [{"name":"Geo"}],
   "usesApiKeys": [
-    { "name": "googleMapKey" }
+    { "name": "googleMapKeyV2" }
   ],
   "languages" : ["en"],
   "media": [

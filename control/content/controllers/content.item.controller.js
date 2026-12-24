@@ -43,6 +43,10 @@
         updating = false;
       ContentItem.filters = [];
       ContentItem.validCoordinatesFailure = false;
+      ContentItem.isMapsKeyMissing = !bfGoogleMaps.getGoogleMapsKey().key;
+      ContentItem.openIntegrations = function () {
+        buildfire.navigation.openWindow('/#/integrations?tabName=apiKeys', '_self');
+      };
 
       // Hide the top plugin info part when inside item detail view
       // Buildfire.appearance.setHeaderVisibility(false);

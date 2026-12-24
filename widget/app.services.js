@@ -319,7 +319,9 @@
             destinationsMap.push({lat: 0, lng: 0});
         });
 
-        var service = new google.maps.DistanceMatrixService;
+        var service = bfGoogleMaps.getGoogleMapsKey().path === bfGoogleMaps.MAPS_PATHS.NEW
+          ? new bfGoogleMaps.DistanceMatrixService()
+          : new google.maps.DistanceMatrixService;
         service.getDistanceMatrix({
           origins: [originMap],
           destinations: destinationsMap,
@@ -328,7 +330,7 @@
           avoidHighways: false,
           avoidTolls: false
         }, function (response, status) {
-          if (status !== google.maps.DistanceMatrixStatus.OK) {
+          if (status !== 'OK') {
             deferred.reject(status);
           } else {
             deferred.resolve(response);

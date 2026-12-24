@@ -319,6 +319,10 @@
         ng-paste="ContentItem.locationAutocompletePaste()"
         ng-change="ContentItem.clearData()"
       />
+      <p class="info-note margin-top-ten margin-bottom-zero" ng-if="ContentItem.isMapsKeyMissing">
+        Address search and the map need a Google Maps API key.
+        Add one in <a href="" ng-click="ContentItem.openIntegrations()">Integrations</a>.
+      </p>
       <!--<hr class="none" ng-show="ContentHome.validCopyAddressFailure || ContentHome.validCoordinatesFailure">-->
   
       <br
