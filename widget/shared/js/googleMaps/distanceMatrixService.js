@@ -44,11 +44,6 @@
         callback(null, 'MAX_DIMENSIONS_EXCEEDED');
         return;
       }
-      // One destination at (0, 0), a coupon without an address, makes the service refuse them all.
-      if (destinations.some(({ lat, lng }) => !lat && !lng)) {
-        callback(null, 'INVALID_REQUEST');
-        return;
-      }
       google.maps.importLibrary('routes')
         .then(({ RouteMatrix }) => RouteMatrix.computeRouteMatrix({
           origins,
